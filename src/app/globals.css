@@ -1,0 +1,424 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   TOKEN WARNA & TIPOGRAFI
+   Nilai dasar di :root; dapat ditimpa dari Admin > Pengaturan > Warna Tema
+   (layout root menyisipkan override --brand, --aqua, --leaf, --sun, --coral).
+------------------------------------------------------------------- */
+:root {
+  --brand: #1b6fb5; /* biru langit */
+  --aqua: #14a39a; /* turquoise / teal */
+  --leaf: #46a964; /* hijau taman */
+  --sun: #fbbf24; /* kuning hangat */
+  --coral: #ff8a6b; /* coral / peach */
+
+  --ink: #1d3b55;
+  --ink-soft: #4b6882;
+  --cream: #fffaf0;
+  --paper: #ffffff;
+
+  --brand-50: color-mix(in srgb, var(--brand) 7%, white);
+  --brand-100: color-mix(in srgb, var(--brand) 15%, white);
+  --brand-200: color-mix(in srgb, var(--brand) 30%, white);
+  --brand-700: color-mix(in srgb, var(--brand) 78%, black);
+
+  --aqua-50: color-mix(in srgb, var(--aqua) 9%, white);
+  --aqua-100: color-mix(in srgb, var(--aqua) 18%, white);
+  --aqua-700: color-mix(in srgb, var(--aqua) 78%, black);
+
+  --leaf-50: color-mix(in srgb, var(--leaf) 10%, white);
+  --leaf-100: color-mix(in srgb, var(--leaf) 20%, white);
+  --leaf-700: color-mix(in srgb, var(--leaf) 75%, black);
+
+  --sun-50: color-mix(in srgb, var(--sun) 14%, white);
+  --sun-100: color-mix(in srgb, var(--sun) 32%, white);
+  --sun-600: color-mix(in srgb, var(--sun) 78%, black);
+
+  --coral-50: color-mix(in srgb, var(--coral) 12%, white);
+  --coral-100: color-mix(in srgb, var(--coral) 26%, white);
+  --coral-600: color-mix(in srgb, var(--coral) 72%, black);
+
+  --radius-card: 1.5rem;
+  --shadow-soft: 0 12px 32px -16px color-mix(in srgb, var(--brand) 45%, transparent);
+}
+
+@theme inline {
+  --font-sans: "Poppins", ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fredoka", "Baloo 2", ui-rounded, "Poppins", system-ui, sans-serif;
+
+  --color-brand: var(--brand);
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-700: var(--brand-700);
+  --color-aqua: var(--aqua);
+  --color-aqua-50: var(--aqua-50);
+  --color-aqua-100: var(--aqua-100);
+  --color-aqua-700: var(--aqua-700);
+  --color-leaf: var(--leaf);
+  --color-leaf-50: var(--leaf-50);
+  --color-leaf-100: var(--leaf-100);
+  --color-leaf-700: var(--leaf-700);
+  --color-sun: var(--sun);
+  --color-sun-50: var(--sun-50);
+  --color-sun-100: var(--sun-100);
+  --color-sun-600: var(--sun-600);
+  --color-coral: var(--coral);
+  --color-coral-50: var(--coral-50);
+  --color-coral-100: var(--coral-100);
+  --color-coral-600: var(--coral-600);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-cream: var(--cream);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: 0.005em;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--brand) 70%, white);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+::selection {
+  background: var(--sun-100);
+}
+
+/* ------------------------------------------------------------------
+   KOMPONEN
+------------------------------------------------------------------- */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    padding: 0.7rem 1.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      background-color 0.18s ease,
+      color 0.18s ease,
+      border-color 0.18s ease;
+  }
+  .btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-sm {
+    padding: 0.45rem 1rem;
+    font-size: 0.85rem;
+  }
+  .btn-sun {
+    background: var(--sun);
+    color: var(--ink);
+    box-shadow: 0 4px 0 var(--sun-600);
+  }
+  .btn-sun:hover:not(:disabled) {
+    box-shadow: 0 6px 0 var(--sun-600);
+    background: color-mix(in srgb, var(--sun) 88%, white);
+  }
+  .btn-brand {
+    background: var(--brand);
+    color: #fff;
+    box-shadow: 0 4px 0 var(--brand-700);
+  }
+  .btn-brand:hover:not(:disabled) {
+    box-shadow: 0 6px 0 var(--brand-700);
+  }
+  .btn-aqua {
+    background: var(--aqua-700);
+    color: #fff;
+    box-shadow: 0 4px 0 color-mix(in srgb, var(--aqua) 55%, black);
+  }
+  .btn-aqua:hover:not(:disabled) {
+    box-shadow: 0 6px 0 color-mix(in srgb, var(--aqua) 55%, black);
+  }
+  .btn-outline {
+    background: #fff;
+    color: var(--brand);
+    border-color: var(--brand-200);
+  }
+  .btn-outline:hover:not(:disabled) {
+    border-color: var(--brand);
+    background: var(--brand-50);
+  }
+  .btn-danger {
+    background: #fff;
+    color: #b42318;
+    border-color: #f4b4ad;
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: #fef3f2;
+    border-color: #b42318;
+  }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--brand-100);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+  }
+  .card-hover {
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-5px);
+    border-color: var(--brand-200);
+    box-shadow: 0 22px 40px -18px color-mix(in srgb, var(--brand) 55%, transparent);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 9999px;
+    padding: 0.2rem 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: var(--brand-50);
+    color: var(--brand-700);
+    border: 1px solid var(--brand-100);
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 0.9rem;
+    border: 1.5px solid var(--brand-200);
+    background: #fff;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.95rem;
+    color: var(--ink);
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+  .field::placeholder {
+    color: #8aa0b4;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent);
+  }
+
+  /* tepi awan di bawah header */
+  .scallop {
+    height: 14px;
+    background: radial-gradient(circle at 14px 0, var(--cream) 13px, transparent 14px) 0 0 / 28px 14px repeat-x;
+  }
+
+  /* konten teks kaya (RichText) */
+  .prose-ep {
+    line-height: 1.75;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  .prose-ep > * + * {
+    margin-top: 0.8rem;
+  }
+  .prose-ep h3,
+  .prose-ep h4,
+  .prose-ep h5 {
+    font-family: var(--font-display);
+    color: var(--brand-700);
+    font-weight: 600;
+    margin-top: 1.2rem;
+  }
+  .prose-ep h3 {
+    font-size: 1.25rem;
+  }
+  .prose-ep h4 {
+    font-size: 1.1rem;
+  }
+  .prose-ep ul,
+  .prose-ep ol {
+    padding-left: 1.4rem;
+  }
+  .prose-ep ul {
+    list-style: disc;
+  }
+  .prose-ep ol {
+    list-style: decimal;
+  }
+  .prose-ep li + li {
+    margin-top: 0.25rem;
+  }
+  .prose-ep li::marker {
+    color: var(--aqua);
+  }
+  .prose-ep a {
+    color: var(--brand);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 500;
+  }
+  .prose-ep blockquote {
+    border-left: 4px solid var(--sun);
+    background: var(--sun-50);
+    padding: 0.6rem 1rem;
+    border-radius: 0 0.8rem 0.8rem 0;
+  }
+  .prose-ep table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.92rem;
+    border: 1px solid var(--brand-100);
+    border-radius: 0.9rem;
+    overflow: hidden;
+  }
+  .prose-ep th {
+    background: var(--brand-50);
+    color: var(--brand-700);
+    text-align: left;
+    font-weight: 600;
+  }
+  .prose-ep th,
+  .prose-ep td {
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid var(--brand-100);
+    vertical-align: top;
+  }
+  .prose-ep tr:last-child td {
+    border-bottom: 0;
+  }
+}
+
+/* ------------------------------------------------------------------
+   ANIMASI RINGAN
+------------------------------------------------------------------- */
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(12deg);
+  }
+}
+@keyframes flutter {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate(14px, -16px) rotate(8deg);
+  }
+}
+@keyframes drift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(40px);
+  }
+}
+.anim-float {
+  animation: float-y 6s ease-in-out infinite;
+}
+.anim-sway {
+  animation: sway 5s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+.anim-twinkle {
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+.anim-flutter {
+  animation: flutter 7s ease-in-out infinite;
+}
+.anim-drift {
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+/* muncul saat digulir (disetel oleh komponen Reveal; konten tetap terlihat tanpa JavaScript) */
+.reveal-pre {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s ease;
+}
+.reveal-pre.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal-pre {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}

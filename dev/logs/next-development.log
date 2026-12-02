@@ -1,0 +1,7 @@
+{"timestamp":"00:00:00.773","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:02.517","source":"Browser","level":"INFO","message":"%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"}
+{"timestamp":"00:00:03.426","source":"Server","level":"ERROR","message":"⨯ \"The requested resource isn't a valid image for\" \"/images/hero.jpg\" \"received\" null"}
+{"timestamp":"00:00:07.850","source":"Server","level":"ERROR","message":"⨯ \"The requested resource isn't a valid image for\" \"/images/sapaan.jpg\" \"received\" null"}
+{"timestamp":"00:00:09.169","source":"Server","level":"ERROR","message":"⨯ \"The requested resource isn't a valid image for\" \"/images/uts.jpg\" \"received\" null"}
+{"timestamp":"00:00:09.173","source":"Server","level":"ERROR","message":"⨯ \"The requested resource isn't a valid image for\" \"/images/uas.jpg\" \"received\" null"}
+{"timestamp":"00:00:09.830","source":"Server","level":"ERROR","message":"⨯ \"The requested resource isn't a valid image for\" \"/images/kebun.jpg\" \"received\" null"}
